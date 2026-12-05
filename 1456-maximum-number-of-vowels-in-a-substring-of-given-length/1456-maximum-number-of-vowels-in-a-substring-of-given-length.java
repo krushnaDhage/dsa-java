@@ -7,7 +7,7 @@ class Solution {
        
         int count = 0;
         
-        s = s.toLowerCase();
+       
         int n = s.length();
         for (int i = 0; i < k; i++) {
             char ch = s.charAt(i);
