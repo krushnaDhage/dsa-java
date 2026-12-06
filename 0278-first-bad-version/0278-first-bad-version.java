@@ -4,7 +4,7 @@
 public class Solution extends VersionControl {
     public int firstBadVersion(int n) {
         int high=n;
-        int low=0;
+        int low=1;
         int prev=0;
         while(low<=high)
         {
