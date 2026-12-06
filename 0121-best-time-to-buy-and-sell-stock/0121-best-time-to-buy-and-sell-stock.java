@@ -7,12 +7,9 @@ class Solution {
         {
             int profit = prices[i] - buy;
             maxProfit = Math.max(maxProfit, profit);
-            int cbuy=buy;
+           
             buy=Math.min(prices[i],buy);
-            if(cbuy>buy)
-            {
-                sell=0;
-            }
+           
             sell=Math.max(prices[i],sell);
             
         }
