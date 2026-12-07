@@ -1,13 +1,39 @@
+// class Solution {
+//     public int missingNumber(int[] nums) {
+//         Arrays.sort(nums);
+//       for(int i=0;i<nums.length;i++)
+//       {
+//         if(nums[i]!=i)
+//         {
+//             return i;
+//         }
+//       }
+//         return nums.length;
+//     }
+// }
 class Solution {
     public int missingNumber(int[] nums) {
-        Arrays.sort(nums);
-      for(int i=0;i<nums.length;i++)
-      {
-        if(nums[i]!=i)
-        {
-            return i;
+        int n = nums.length;
+        int i = 0;
+
+        while (i < n) {
+            int correct = nums[i];
+
+            if (nums[i] < n && nums[i] != nums[correct]) {
+                int temp = nums[i];
+                nums[i] = nums[correct];
+                nums[correct] = temp;
+            } else {
+                i++;
+            }
         }
-      }
-        return nums.length;
+
+        for (i = 0; i < n; i++) {
+            if (nums[i] != i) {
+                return i;
+            }
+        }
+
+        return n;
     }
 }
